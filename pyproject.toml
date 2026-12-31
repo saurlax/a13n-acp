@@ -1,0 +1,35 @@
+[project]
+name = "a13n-paseo"
+version = "0.1.0"
+description = "a13n Paseo"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["a13n-service==1.8.0"]
+
+[dependency-groups]
+dev = ["ruff>=0.16,<0.17"]
+
+[project.entry-points."a13n_service.app_plugins"]
+"saurlax.paseo" = "a13n_paseo.app:definition"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/a13n_paseo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "README.md", "Makefile", ".python-version", "compose.dev.yaml", "service.dev.toml"]
+exclude = ["frontend/node_modules", "frontend/.console-sdk"]
+
+[tool.uv.workspace]
+members = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--confcutdir=."
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120

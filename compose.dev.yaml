@@ -1,0 +1,41 @@
+# Local development only. Docker assigns separate loopback ports to each checkout.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    logging: *logging
+    command: ["postgres", "-c", "max_wal_size=256MB", "-c", "min_wal_size=64MB"]
+    environment:
+      POSTGRES_DB: app_dev
+      POSTGRES_USER: app_dev
+      POSTGRES_PASSWORD: app_dev
+    ports: ["127.0.0.1::5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app_dev", "-d", "app_dev"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 30s
+      timeout: 3s
+      retries: 3
+  redis:
+    image: redis:7-alpine
+    logging: *logging
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1::6379"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 30s
+      timeout: 3s
+      retries: 3
+volumes:
+  postgres:
+  redis:

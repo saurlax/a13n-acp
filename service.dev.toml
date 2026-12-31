@@ -1,0 +1,16 @@
+# make dev supplies the checkout's addresses. Use only for local development.
+[database]
+auto_migrate = false
+
+[objects]
+backend = "local"
+root = ".a13n-dev/objects"
+
+[encryption]
+key_file = ".a13n-dev/encryption.key"
+
+[plugins]
+bootstrap_enabled_apps = ["saurlax.paseo"]
+
+[telemetry]
+log_format = "pretty"
