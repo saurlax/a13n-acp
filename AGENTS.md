@@ -38,16 +38,17 @@
 - Verify behavior through its real entry point or focused tests. Never claim tests, builds, or checks passed without running them on the final code; report exact commands, outcomes, and material verification gaps.
 - Use Conventional Commits with an English subject. Add a body when rationale, compatibility impact, or migration steps need explanation.
 
-# a13n Paseo development guide
+# a13n ACP development guide
 
 Read `README.md`, the existing source and tests before changing this project. The App is trusted code installed in Service and packaged independently. Keep canonical code and documentation in English.
 
 ## Boundaries
 
-- Keep the App ID `saurlax.paseo` consistent across the entry point, definition and any routers. The pinned `a13n-service` dependency in `pyproject.toml` is the host version.
+- Keep the App ID `saurlax.acp` consistent across the entry point, definition and any routers. The pinned `a13n-service` dependency in `pyproject.toml` is the host version.
 - `make dev` runs the host locally with PostgreSQL, Redis and objects in `.a13n-dev/objects`. First bootstrap enables the App. Restarting leaves existing organization policy intact.
 - Use `app_router` for authenticated business routes. It checks workspace `read` and organization enablement. Use `require_workspace_access` from `a13n_service.app_sdk` for stronger verbs and enforce business permissions and tenant scope in the App.
-- Public `app_webhook_router` handlers must verify the sender, resolve the tenant and check `is_app_enabled` from `a13n_service.app_sdk` before acting.
+- Use the [ACP milestone](spec/m1-harness-ui-acp.md) as the contract for local Harness UI subprocesses. Keep target executable, workspace and runtime configuration under operator control.
+- Submit results for ordinary Personal Agent threads through the Service inbox API. Keep the origin thread, agent revision and workspace credential bound to the task.
 
 ## Optional persistence
 

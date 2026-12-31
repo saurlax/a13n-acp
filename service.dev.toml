@@ -10,7 +10,7 @@ root = ".a13n-dev/objects"
 key_file = ".a13n-dev/encryption.key"
 
 [plugins]
-bootstrap_enabled_apps = ["saurlax.paseo"]
+bootstrap_enabled_apps = ["saurlax.acp"]
 
 [telemetry]
 log_format = "pretty"

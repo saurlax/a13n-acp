@@ -15,7 +15,8 @@ def test_entry_point_discovery():
     installed = metadata.distribution(PROJECT["name"])
     entry = next(item for item in installed.entry_points if item.group == "a13n_service.app_plugins")
     app = entry.load()()
-    assert entry.name == app.app_id
+    assert installed.name == "a13n-acp"
+    assert entry.name == app.app_id == "saurlax.acp"
     assert app.app_id in PROJECT["entry-points"]["a13n_service.app_plugins"]
     assert Version(installed.version) == Version(PROJECT["version"])
     assert any(item.distribution == installed.name and item.app_id == app.app_id for item in discover_apps())

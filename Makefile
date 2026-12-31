@@ -45,7 +45,7 @@ dev: setup ## Run Service and watch this App's sources (PORT=8080 RELOAD=1)
 	A13N_SERVER__CONTROL_URL=http://127.0.0.1:$(PORT) \
 	A13N_DATABASE__URL=postgresql+psycopg://app_dev:app_dev@$$pg/app_dev \
 	A13N_REDIS__URL=redis://$$redis/0 \
-	exec .venv/bin/a13n-service --config service.dev.toml apps dev saurlax.paseo $(WATCH) $(FRONTEND)
+	exec .venv/bin/a13n-service --config service.dev.toml apps dev saurlax.acp $(WATCH) $(FRONTEND)
 
 dev-down: ## Stop development containers without deleting their data
 	$(COMPOSE) down

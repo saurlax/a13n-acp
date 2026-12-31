@@ -5,7 +5,7 @@ from a13n_service.tenancy.app_plugins import app_router
 from a13n_service.tenancy.requests import WorkspaceId
 from pydantic import BaseModel
 
-APP_ID = "saurlax.paseo"
+APP_ID = "saurlax.acp"
 router = app_router(APP_ID)
 
 
@@ -16,7 +16,7 @@ class Summary(BaseModel):
 
 @router.get(
     "/summary",
-    name="read_a13n_paseo_summary",
+    name="read_a13n_acp_summary",
     openapi_extra={"x-a13n-mcp": True, "x-a13n-mcp-effect": "read"},
 )
 async def summary(workspace_id: WorkspaceId) -> Summary:
@@ -26,6 +26,6 @@ async def summary(workspace_id: WorkspaceId) -> Summary:
 def definition() -> AppDefinition:
     return AppDefinition(
         app_id=APP_ID,
-        name="a13n Paseo",
+        name="a13n ACP",
         routers=(router,),
     )

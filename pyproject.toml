@@ -1,23 +1,26 @@
 [project]
-name = "a13n-paseo"
+name = "a13n-acp"
 version = "0.1.0"
-description = "a13n Paseo"
+description = "ACP bridge for a13n Service and Harness UI coding agents"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = ["a13n-service==1.8.0"]
+
+[project.urls]
+Repository = "https://github.com/saurlax/a13n-acp"
 
 [dependency-groups]
 dev = ["ruff>=0.16,<0.17"]
 
 [project.entry-points."a13n_service.app_plugins"]
-"saurlax.paseo" = "a13n_paseo.app:definition"
+"saurlax.acp" = "a13n_acp.app:definition"
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/a13n_paseo"]
+packages = ["src/a13n_acp"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "scripts", "README.md", "Makefile", ".python-version", "compose.dev.yaml", "service.dev.toml"]

@@ -95,7 +95,7 @@ wheels = [
 ]
 
 [[package]]
-name = "a13n-paseo"
+name = "a13n-acp"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
